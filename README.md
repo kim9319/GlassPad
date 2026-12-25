@@ -12,7 +12,9 @@ It combines a sleek **translucent dark/light UI** (Acrylic / Mica / Clear / Soli
 No Electron. No WebView2. No OpenGL driver bloat. No installer required.
 
 ---
+<img width="1458" height="880" alt="image" src="https://github.com/user-attachments/assets/c18cb21d-5b81-49c4-9116-d9e1a5dc1fea" />
 
+---
 ## GlassPad vs. Windows 11 Notepad
 
 Opening the **exact same file (`words.txt`)** side by side in Windows 11 Task Manager:
