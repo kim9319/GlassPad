@@ -1,14 +1,17 @@
-# GlassPad — Ultra-Lightweight Translucent Windows 11 Notepad in Rust
+# GlassPad — Ultra-Lightweight Translucent Notepad in Rust (Windows & Linux)
 
-[![Platform: Windows & Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0078D4?style=flat-square&logo=windows11)](https://github.com/kim9319/GlassPad)
+[![Platform: Windows & Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Arch%20Linux%20%7C%20Linux-0078D4?style=flat-square&logo=linux)](https://github.com/kim9319/GlassPad)
 [![CI](https://github.com/kim9319/GlassPad/actions/workflows/ci.yml/badge.svg)](https://github.com/kim9319/GlassPad/actions/workflows/ci.yml)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org)
 [![Private RAM: ~2.9 MB](https://img.shields.io/badge/private%20RAM-~2.9%20MB-2ea44f?style=flat-square)](#performance-benchmarks)
 [![Binary Size: 0.79 MB](https://img.shields.io/badge/exe%20size-0.79%20MB-60b2ff?style=flat-square)](#performance-benchmarks)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-**GlassPad** is a fast, modern, multi-tabbed **Windows 11 Notepad replacement** written in **pure Rust + native Win32 (`Msftedit.dll` RichEdit 4.1)**.  
-It combines a sleek **translucent dark/light UI** (Acrylic / Mica / Clear / Solid), **Always-on-Top pinning**, **Mini Scratchpad Mode**, and **Regex Find & Replace** inside a **0.79 MB standalone `.exe`** using only **~2.9 MB private RAM**.
+**GlassPad** is a fast, modern, multi-tabbed **notepad replacement for Windows 10/11 and Linux (Arch Linux, Ubuntu, Debian, etc.)** written in **pure Rust** using native OS backends:
+- **Windows:** Native Win32 + RichEdit 4.1 (`Msftedit.dll`) — **0.79 MB standalone `.exe`**, **~2.9 MB private RAM**.
+- **Linux (Arch / Ubuntu / Debian):** Native GTK 3 (`src/app_gtk.rs`) — lightweight, crisp, no Electron or WebView bloat.
+
+It combines a sleek **translucent dark/light UI** (Acrylic / Mica / Clear / Solid on Windows, RGBA opacity on Linux), **Always-on-Top pinning**, **Mini Scratchpad Mode**, and **Regex Find & Replace**.
 
 No Electron. No WebView2. No OpenGL driver bloat. No installer required.
 
@@ -110,29 +113,43 @@ Measured on Windows 11 x64 (`release` build, idle with an open file tab):
 
 ## Download & Run
 
-1. Download **`GlassPad-v0.1.0-windows-x64.zip`** from the [Releases](../../releases) page.
+### Windows (10 / 11 x64)
+1. Download **`GlassPad-windows-x64.zip`** from the [Releases](../../releases) page.
 2. Extract and run `rust-notepad.exe` — no installation, no runtime dependencies.
 
-> All settings and unsaved drafts are stored locally in `%APPDATA%\RustNotepad\session.json`. Nothing is ever sent over the network.
+### Linux (Arch Linux / Ubuntu / Debian x64)
+1. Download **`GlassPad-linux-x64.tar.gz`** from the [Releases](../../releases) page.
+2. Extract and run `./glasspad` (requires GTK 3 runtime, pre-installed on most desktops — on Arch: `sudo pacman -S gtk3`).
+
+> All settings and unsaved drafts are stored locally (`%APPDATA%\RustNotepad\session.json` on Windows, `~/.config/RustNotepad/session.json` on Linux). Nothing is ever sent over the network.
 
 ---
 
 ## Build from Source
 
 ### Prerequisites
-- **Windows:** Windows 10 or Windows 11 (x64)
-- **Linux:** GTK 3 dev headers (`sudo apt install libgtk-3-dev pkg-config` on Ubuntu/Debian)
-- [Rust](https://rustup.rs/) (stable)
+- **Windows:** Windows 10 or Windows 11 (x64) + [Rust](https://rustup.rs/) (stable)
+- **Arch Linux:**
+  ```bash
+  sudo pacman -S --needed gtk3 pkgconf rust base-devel
+  ```
+- **Ubuntu / Debian:**
+  ```bash
+  sudo apt update && sudo apt install -y libgtk-3-dev pkg-config build-essential
+  ```
+  (plus [Rust](https://rustup.rs/) stable)
 
 ### Build & Test
-```powershell
+```bash
 git clone https://github.com/kim9319/GlassPad.git
 cd GlassPad
 cargo test
 cargo build --release
 ```
 
-The standalone executable will be generated at `target\release\rust-notepad.exe`.
+The standalone binary will be generated at:
+- **Windows:** `target\release\rust-notepad.exe`
+- **Linux:** `target/release/rust-notepad`
 
 ---
 
@@ -140,14 +157,15 @@ The standalone executable will be generated at `target\release\rust-notepad.exe`
 
 ```text
 src/
-├── main.rs        # DPI-aware Win32 entry point & CLI file arguments
-├── app_win32.rs   # Custom double-buffered Win11 UI, RichEdit host, menus & shortcuts
-├── win_util.rs    # DWM dark mode/backdrops, uxtheme menu & scrollbar theming, opacity, pin
-├── dialogs.rs     # Native Open/Save file dialogs, save prompt & themed Go-to-Line modal
-├── tab.rs         # Zero-duplication tab state, dirty hashing & external file-change tracking
-├── text_ops.rs    # Unicode/UTF-16 offsets, Regex Find/Replace, auto-indent & line moves
-├── encoding.rs    # UTF-8 / BOM / UTF-16 LE & BE / Windows-1252 & CRLF/LF codecs
-└── session.rs     # Atomic %APPDATA%\RustNotepad\session.json persistence
+├── main.rs        # Platform dispatcher, DPI-aware entry point & CLI file arguments
+├── app_win32.rs   # Windows: custom double-buffered Win11 UI, RichEdit host, menus & shortcuts
+├── win_util.rs    # Windows: DWM dark mode/backdrops, uxtheme menus & scrollbars, opacity, pin
+├── dialogs.rs     # Windows: native Open/Save dialogs, save prompt & themed Go-to-Line modal
+├── app_gtk.rs     # Linux (Arch/Ubuntu/Debian): native GTK 3 frontend with matching dark/light UI
+├── tab.rs         # Shared: zero-duplication tab state, dirty hashing & external file tracking
+├── text_ops.rs    # Shared: Unicode/UTF-16 offsets, Regex Find/Replace, auto-indent & line moves
+├── encoding.rs    # Shared: UTF-8 / BOM / UTF-16 LE & BE / Windows-1252 & CRLF/LF codecs
+└── session.rs     # Shared: atomic session.json persistence (%APPDATA% / ~/.config)
 ```
 
 ---
