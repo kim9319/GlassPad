@@ -1,6 +1,7 @@
 # GlassPad — Ultra-Lightweight Translucent Windows 11 Notepad in Rust
 
-[![Platform: Windows 11](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4?style=flat-square&logo=windows11)](https://github.com)
+[![Platform: Windows & Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-0078D4?style=flat-square&logo=windows11)](https://github.com/kim9319/GlassPad)
+[![CI](https://github.com/kim9319/GlassPad/actions/workflows/ci.yml/badge.svg)](https://github.com/kim9319/GlassPad/actions/workflows/ci.yml)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org)
 [![Private RAM: ~2.9 MB](https://img.shields.io/badge/private%20RAM-~2.9%20MB-2ea44f?style=flat-square)](#performance-benchmarks)
 [![Binary Size: 0.79 MB](https://img.shields.io/badge/exe%20size-0.79%20MB-60b2ff?style=flat-square)](#performance-benchmarks)
@@ -119,8 +120,9 @@ Measured on Windows 11 x64 (`release` build, idle with an open file tab):
 ## Build from Source
 
 ### Prerequisites
-- Windows 10 or Windows 11 (x64)
-- [Rust](https://rustup.rs/) (`stable-x86_64-pc-windows-msvc` or `stable-x86_64-pc-windows-gnu`)
+- **Windows:** Windows 10 or Windows 11 (x64)
+- **Linux:** GTK 3 dev headers (`sudo apt install libgtk-3-dev pkg-config` on Ubuntu/Debian)
+- [Rust](https://rustup.rs/) (stable)
 
 ### Build & Test
 ```powershell

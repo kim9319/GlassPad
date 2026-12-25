@@ -1,0 +1,66 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo build --release
+      - name: Package Windows release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/stage | Out-Null
+          Copy-Item target/release/rust-notepad.exe dist/stage/
+          Copy-Item README.md, LICENSE dist/stage/
+          Compress-Archive -Path dist/stage/* -DestinationPath dist/GlassPad-windows-x64.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GlassPad-windows-x64
+          path: dist/GlassPad-windows-x64.zip
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GTK 3 dev libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo build --release
+      - name: Package Linux release
+        run: |
+          mkdir -p dist/stage
+          cp target/release/rust-notepad dist/stage/glasspad
+          cp README.md LICENSE dist/stage/
+          tar -czf dist/GlassPad-linux-x64.tar.gz -C dist/stage .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GlassPad-linux-x64
+          path: dist/GlassPad-linux-x64.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/GlassPad-windows-x64/GlassPad-windows-x64.zip
+            artifacts/GlassPad-linux-x64/GlassPad-linux-x64.tar.gz
