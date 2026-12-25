@@ -13,6 +13,29 @@ No Electron. No WebView2. No OpenGL driver bloat. No installer required.
 
 ---
 
+## GlassPad vs. Windows 11 Notepad
+
+Opening the **exact same file (`words.txt`)** side by side in Windows 11 Task Manager:
+
+![GlassPad vs Windows 11 Notepad RAM comparison](assets/ram-comparison.png)
+
+| Comparison (`words.txt`) | Windows 11 `Notepad.exe` | **GlassPad (`rust-notepad.exe`)** | Winner |
+|---|---:|---:|---|
+| **Task Manager RAM** | 127.3 MB | **33.4 MB** | **GlassPad — 3.8× less RAM (-73.8%)** |
+| **Idle CPU / GPU** | 0% / 0% | **0% / 0%** | Tie |
+| **Standalone `.exe` Size** | OS package | **0.79 MB** | **GlassPad** |
+| **Translucency & Opacity Slider** | No | **Acrylic / Mica / Clear + 25–100%** | **GlassPad** |
+| **Pin on Top (`Ctrl+Alt+T`)** | No | **Yes** | **GlassPad** |
+| **Mini Scratchpad Mode (`F11`)** | No | **Yes** | **GlassPad** |
+| **Regex Find & Replace (`.*`)** | No | **Yes (`$1` capture groups)** | **GlassPad** |
+| **Line Numbers & Auto-Indent** | No | **Yes** | **GlassPad** |
+| **Duplicate / Move Lines** | No | **Yes (`Ctrl+D`, `Alt+Up/Down`)** | **GlassPad** |
+| **External File-Change Banner** | No | **Yes (`Reload` / `Ignore`)** | **GlassPad** |
+
+> **93.9 MB saved** on a single text file — with more developer & productivity features built in.
+
+---
+
 ## Performance Benchmarks
 
 Measured on Windows 11 x64 (`release` build, idle with an open file tab):
