@@ -190,8 +190,19 @@ pub fn create_ui_font(face: &str, pt_size: f32, dpi: u32, bold: bool) -> HFONT {
     }
 }
 
-/// Generates a lightweight 32x32 Win32 HICON (rounded translucent blue-header notepad page).
+/// Loads the embedded high-DPI GlassPad icon resource from the `.exe`,
+/// falling back to a procedural 32x32 icon if the resource isn't present.
 pub fn create_app_icon() -> HICON {
+    unsafe {
+        let hinst = windows_sys::Win32::System::LibraryLoader::GetModuleHandleW(null());
+        let icon = windows_sys::Win32::UI::WindowsAndMessaging::LoadIconW(
+            hinst,
+            1usize as *const u16,
+        );
+        if !icon.is_null() {
+            return icon;
+        }
+    }
     let size = 32usize;
     let mut bgra = vec![0u8; size * size * 4];
     for y in 0..size {
